@@ -62,6 +62,7 @@ jobs:
           case-version: "case-1.4.0"
           extension-filter: "jsonld"
 
+      # no-context.json is a negative fixture under tests/negative/; it is not a Directory No Filter pass.
       - name: Run Action - Directory No Filter
         uses: ./
         with:
