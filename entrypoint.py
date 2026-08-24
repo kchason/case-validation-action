@@ -110,6 +110,18 @@ if os.path.isdir(case_path):
         if f.endswith(extension_filter)
     ]
 
+    if not files:
+        if extension_filter:
+            print(
+                f"Error: {case_path} is a directory but no files matched "
+                f"extension filter {extension_filter!r}."
+            )
+        else:
+            print(
+                f"Error: {case_path} is a directory but it contains no files to validate."
+            )
+        sys.exit(1)
+
     print(f"Validating {len(files)} files at: {case_path}")
     # Loop through each file and validate it
     has_failure: bool = False
